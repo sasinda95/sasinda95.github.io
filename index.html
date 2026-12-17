@@ -719,12 +719,66 @@
     .page.leaving { transition:none; }
     body::before { transform:none; }
   }
-  /* ===== PROFESSIONAL ACTIVITIES: badge collection ===== */
+  /* ===== PROFESSIONAL ACTIVITIES: tabs + publisher filters + cards ===== */
+  .pa-seg { position:relative; display:flex; width:max-content; max-width:100%; margin:0 auto 1.6rem; padding:5px; border-radius:100px; background:var(--card); border:1px solid var(--border); box-shadow:inset 0 1px 3px rgba(0,0,0,0.2); overflow-x:auto; scrollbar-width:none; }
+  .pa-seg::-webkit-scrollbar { display:none; }
+  .pa-seg button { position:relative; z-index:1; flex-shrink:0; padding:0.62rem 1.4rem; border:0; background:none; border-radius:100px; cursor:pointer; font:600 0.86rem 'DM Sans',sans-serif; color:var(--text-muted); white-space:nowrap; transition:color 0.35s ease; }
+  .pa-seg button:hover { color:var(--text-main); }
+  .pa-seg button.on { color:var(--navy); }
+  .pa-seg button:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+  .pa-ind { position:absolute; left:0; top:5px; bottom:5px; width:0; border-radius:100px; background:linear-gradient(135deg,var(--teal),var(--teal-light)); box-shadow:0 6px 18px rgba(var(--spot-rgb),0.4); transition:transform 0.45s var(--ease), width 0.45s var(--ease); }
+  .pa-flt { display:flex; justify-content:center; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.5rem; }
+  .pa-chip { display:inline-flex; align-items:center; gap:0.45rem; padding:0.42rem 0.9rem; border-radius:100px; cursor:pointer; font:600 0.76rem 'DM Sans',sans-serif; color:var(--text-main); border:1px solid color-mix(in srgb, var(--c) 45%, transparent); background:color-mix(in srgb, var(--c) 12%, transparent); transition:background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease); }
+  .pa-chip i { width:7px; height:7px; border-radius:50%; background:var(--c); }
+  .pa-chip em { font-style:normal; font:600 0.7rem 'DM Mono',monospace; opacity:0.75; }
+  .pa-chip:hover { transform:translateY(-1px); }
+  .pa-chip.on { background:var(--c); border-color:var(--c); color:#fff; }
+  .pa-sec { display:flex; align-items:center; gap:0.6rem; margin:1.7rem 0 0.85rem; font:700 0.66rem 'DM Sans',sans-serif; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted); }
+  .pa-sec em { font-style:normal; font-family:'DM Mono',monospace; letter-spacing:0; color:var(--teal); }
+  .pa-sec::after { content:''; flex:1; height:1px; background:var(--border); }
+  .pa-panel > .pa-sec:first-child, .pa-flt + .pa-part .pa-sec { margin-top:0; }
+  .pa-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.85rem; }
+  .pa-grid.two { grid-template-columns:repeat(2,1fr); }
+  .pa-card { display:grid; grid-template-columns:58px 1fr; gap:0.95rem; align-items:center; padding:0.9rem 1rem; border-radius:18px; border:1px solid var(--border); background-color:var(--card); }
+  .pa-card:hover { transform:translateY(-3px); border-color:color-mix(in srgb, var(--c) 60%, transparent); box-shadow:var(--shadow-hover); }
+  .pa-mono { width:58px; height:58px; border-radius:16px; display:grid; place-items:center; padding:0 4px; text-align:center; line-height:1.05; font:800 0.8rem 'DM Sans',sans-serif; letter-spacing:0.02em; color:#fff; background:linear-gradient(145deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c) 45%, color-mix(in srgb, var(--c) 62%, #000)); box-shadow:0 8px 18px color-mix(in srgb, var(--c) 38%, transparent), inset 0 1px 0 rgba(255,255,255,0.35); transition:transform 0.35s var(--ease); }
+  .pa-mono.long { font-size:0.64rem; }
+  .pa-mono.emoji { font-size:1.6rem; }
+  .pa-card:hover .pa-mono { transform:scale(1.07) rotate(-3deg); }
+  .pa-card b { display:block; font-size:0.86rem; color:var(--text-main); line-height:1.35; }
+  .pa-card p { margin:0.22rem 0 0; font-size:0.79rem; color:var(--text-soft); line-height:1.45; }
+  .pa-card small { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.35rem; font:600 0.68rem 'DM Mono',monospace; color:var(--text-muted); }
+  .pa-card small i { font-style:normal; color:var(--c); }
+  .pa-card.rich { grid-template-columns:64px 1fr; padding:1.05rem 1.15rem; }
+  .pa-card.rich .pa-mono { width:64px; height:64px; }
+  .pa-panel[hidden], .pa-part[hidden], .pa-card[hidden] { display:none !important; }
+  .pa-panel:not([hidden]) { animation:pa-in 0.5s var(--ease); }
+  @keyframes pa-in { from { opacity:0; transform:translateY(10px); } }
+  .pa-card.flash { animation:ml-in 0.5s var(--ease) var(--fi,0ms) both; }
+  @media (max-width:1000px) { .pa-grid { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) {
+    .pa-grid, .pa-grid.two { grid-template-columns:1fr; }
+    .pa-seg { margin-bottom:1.2rem; }
+    .pa-seg { width:100%; }
+    .pa-seg button { flex:1 1 auto; padding:0.55rem 0.45rem; font-size:0.74rem; }
+    .pa-flt { justify-content:flex-start; }
+  }
+  @media (max-width:380px) { .pa-seg button { padding:0.5rem 0.3rem; font-size:0.69rem; } }
+  @media (prefers-reduced-motion: reduce) { .pa-panel:not([hidden]) { animation:none; } .pa-ind { transition:none; } }
+
+  /* ===== PROFESSIONAL ACTIVITIES (old badge design, no longer used) ===== */
   .hx-lead { display:grid; grid-template-columns:auto 1fr; gap:2rem; align-items:center; margin-bottom:2.4rem; padding:1.4rem 1.8rem; border-radius:22px; border:1px solid rgba(244,167,50,0.35); background:radial-gradient(circle at 0% 50%, rgba(244,167,50,0.18), transparent 60%), var(--card); }
   .hx-k { font:600 0.68rem 'DM Sans',sans-serif; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); }
   .hx-lead .t { font:800 1.6rem 'DM Sans',sans-serif; letter-spacing:-0.02em; color:var(--text-main); margin-top:0.2rem; }
   .hx-lead .s { color:var(--gold); font-size:0.92rem; margin-top:0.2rem; }
   .hx-lead .more { margin-top:0.7rem; font-size:0.84rem; color:var(--text-soft); }
+  /* Compact leadership card */
+  .hx-leads { display:flex; flex-wrap:wrap; gap:0.9rem; }
+  .hx-lead.sm { display:inline-grid; grid-template-columns:auto auto; gap:1.1rem; margin:0; padding:0.75rem 1.6rem 0.75rem 1rem; border-radius:18px; }
+  .hx-lead.sm .hx-w { width:62px; height:70px; margin:0; }
+  .hx-lead.sm .hx-s .e { font-size:1.1rem; }
+  .hx-lead.sm .t { font-size:1.08rem; margin-top:0; }
+  .hx-lead.sm .s { font-size:0.82rem; }
   .hx-sec { margin-bottom:2.2rem; }
   .hx-head { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin-bottom:1rem; }
   .hx-head .n { font:700 0.78rem 'DM Mono',monospace; color:var(--teal); }
@@ -751,6 +805,7 @@
   .hx-two { display:grid; grid-template-columns:auto auto; gap:2.5rem; justify-content:start; }
   @media (max-width:700px) {
     .hx-lead { grid-template-columns:1fr; justify-items:center; text-align:center; padding:1.4rem; }
+    .hx-lead.sm { grid-template-columns:auto 1fr; justify-items:start; text-align:left; padding:0.75rem 1.1rem 0.75rem 0.8rem; }
     .hx-two { grid-template-columns:1fr; gap:0; }
     .hx-row { gap:0.4rem 0.6rem; }
     .hx-legend { margin-left:0; }
@@ -1484,7 +1539,7 @@ const REVEAL_SELECTOR = [
   ".intro-greeting", ".intro-name", ".intro-title", ".intro-bio", ".bio-quote", ".tag",
   ".eb-row", ".nk-band", ".nl-year", ".nl-row", ".sub-section-label", ".ad-row",
   ".ph-sec", ".ph-f", ".ph-row", ".pub-empty", ".aw-tile",
-  ".hx-lead", ".hx-head", ".hx", ".mp", ".ml-r", ".wk-head", ".wk-c", ".pass-wrap", ".gl-h", ".gl-r", ".gl-chips",
+  ".pa-seg", ".pa-flt", ".pa-card", ".mp", ".ml-r", ".wk-head", ".wk-c", ".pass-wrap", ".gl-h", ".gl-r", ".gl-chips",
   ".r-eyebrow", ".r-headline", ".r-intro", ".rc-card"
 ].join(",");
 
@@ -1522,7 +1577,7 @@ function setupMotion() {
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // Spotlight that follows the mouse on cards
-  const SPOT = ".ph-f, .ph-row, .aw-tile, .ad-row, .ml-r, .wk-c, .gl-r, .rc-card, .sp-link";
+  const SPOT = ".ph-f, .ph-row, .aw-tile, .ad-row, .ml-r, .wk-c, .pa-card, .gl-r, .rc-card, .sp-link";
   document.querySelectorAll(SPOT).forEach(el => el.classList.add("spot"));
   if (finePointer) {
     document.addEventListener("pointermove", e => {
@@ -1808,56 +1863,112 @@ function buildAwards() {
   </div>`;
 }
 
-/* -- PROFESSIONAL PAGE -- */
+/* -- PROFESSIONAL PAGE: tabs (Peer Review / Leadership / Volunteering / Credentials), publisher filters and cards -- */
 function buildProfessional() {
   const P = PROFESSIONAL;
-  const yr = x => x.year || "";
-  const PUB = [["IEEE", "#3b82f6"], ["ACM", "#ef4444"], ["Springer Nature", "#f97316"], ["EAI", "#a855f7"]];
-  const pubOf = n => (PUB.find(([k]) => n.startsWith(k)) || ["Other", "#0e7490"]);
-  const esc = t => String(t).replace(/"/g, "&quot;");
-  const badge = (color, label, sub, caption, tip, icon) => `
-    <div class="hx" tabindex="0" style="--c:${color}" data-tip="${esc(tip)}">
-      <div class="hx-w"><div class="hx-s">${icon ? `<span class="e">${icon}</span>` : ""}<b class="${String(label).length > 6 ? "long" : ""}">${label}</b>${sub ? `<small class="${sub.length > 10 ? "long" : ""}">${sub.replace(/\//g, "/<wbr>")}</small>` : ""}</div></div>
-      <p>${caption}</p>
-    </div>`;
+  const PUB = [["IEEE", "#3b82f6"], ["Springer Nature", "#f97316"], ["ACM", "#ef4444"], ["EAI", "#a855f7"]];
+  const pubOf = n => PUB.find(([k]) => n.startsWith(k)) || ["Other", "#0e7490"];
+  const C = { conf:"#d98f1c", lead:"#f4a732", vol:"#059669", cert:"#0e7490", mem:"#7c3aed" };
+  const split2 = n => n.includes(" — ") ? [n.split(" — ")[0], n.split(" — ").slice(1).join(" — ")] : [n.split(", ")[0], n.split(", ").slice(1).join(", ")];
+  const mono = m => `<div class="pa-mono${/\p{Extended_Pictographic}/u.test(m) ? " emoji" : String(m).length > 5 ? " long" : ""}">${m}</div>`;
+  const card = (c, m, title, tag, year, key = "") =>
+    `<div class="pa-card" style="--c:${c}"${key ? ` data-pub="${key}"` : ""}>${mono(m)}<div><b>${title}</b><small><i>${tag}</i>${year ? `<span>·</span>${year}` : ""}</small></div></div>`;
+  const rich = (c, m, title, sub, tag, year) =>
+    `<div class="pa-card rich" style="--c:${c}">${mono(m)}<div><b>${title}</b>${sub ? `<p>${sub}</p>` : ""}<small><i>${tag}</i>${year ? `<span>·</span>${year}` : ""}</small></div></div>`;
 
-  // Leadership: the first role is the big gold badge; any others are listed underneath
-  const L = P.leadership || [];
-  const lead = L.length ? `
-    <div class="hx-lead">
-      <div class="hx" style="--c:#f4a732;width:auto"><div class="hx-w big"><div class="hx-s"><span class="e">🏅</span><small>${yr(L[0])}</small></div></div></div>
-      <div>
-        <div class="hx-k">Leadership</div>
-        <div class="t">${L[0].name.split(" — ")[0]}</div>
-        <div class="s">${L[0].name.split(" — ").slice(1).join(" — ")}</div>
-        ${L.slice(1).map(l => `<div class="more">${l.name} · ${yr(l)}</div>`).join("")}
-      </div>
-    </div>` : "";
+  // Peer review: journals grouped by publisher, then conferences
+  const order = n => { const i = PUB.findIndex(([k]) => n.startsWith(k)); return i < 0 ? 9 : i; };
+  const J = [...P.journal_reviewer].sort((a, b) => order(a.name) - order(b.name));
+  const CF = P.conf_reviewer || [];
+  const pubs = PUB.filter(([k]) => J.some(j => j.name.startsWith(k)));
+  const chip = (f, c, label, n, on) => `<button type="button" class="pa-chip${on ? " on" : ""}" data-f="${f}" style="--c:${c}" aria-pressed="${!!on}">${on ? "" : "<i></i>"}${label} <em>${n}</em></button>`;
+  const filters = chip("all", "var(--teal)", "All", J.length + CF.length, true) + pubs.map(([k, c]) => chip(k, c, k, J.filter(j => j.name.startsWith(k)).length)).join("") + (CF.length ? chip("conf", C.conf, "Conferences", CF.length) : "");
+  const review = `
+    <div class="pa-flt">${filters}</div>
+    <div class="pa-part j-part"><div class="pa-sec">Journals <em>${J.length}</em></div>
+      <div class="pa-grid">${J.map(j => { const [pub, c] = pubOf(j.name); return card(c, j.badge, j.name.replace(/^Springer Nature – /, ""), pub, j.year, pub); }).join("")}</div></div>
+    ${CF.length ? `<div class="pa-part c-part"><div class="pa-sec">Conferences <em>${CF.length}</em></div>
+      <div class="pa-grid">${CF.map(c => card(C.conf, c.badge, c.name, "Conference", c.year)).join("")}</div></div>` : ""}`;
 
-  const order = n => PUB.findIndex(([k]) => n.startsWith(k));
-  const journals = [...P.journal_reviewer].sort((a, b) => (order(a.name) + 9) % 9 - (order(b.name) + 9) % 9);
-  const jHtml = journals.map(j => { const [pub, c] = pubOf(j.name); const nm = j.name.replace(/^Springer Nature – /, "");
-    return badge(c, j.badge, yr(j), nm, `${nm} · ${pub} · ${yr(j)}`); }).join("");
-  const cHtml = P.conf_reviewer.map(c => badge("#d98f1c", c.badge, yr(c), c.name, `${c.name} · ${yr(c)}`)).join("");
-  const role = v => v.name.includes(" — ") ? v.name.split(" — ").slice(1).join(" — ") : v.name.split(", ").slice(1).join(", ");
-  const vHtml = (P.volunteering || []).map(v => badge("#059669", v.badge, yr(v), role(v), `${v.name} · ${yr(v)}`)).join("");
-  const certHtml = (P.certifications || []).map(c => badge("#0e7490", c.badge, "", c.name.split(" — ").sort((x, y) => y.length - x.length)[0].replace(/\s*\([^)]*\)/, ""), c.name, c.icon)).join("");
-  const memHtml = (P.affiliations || []).map(a => badge("#7c3aed", a.badge, yr(a), a.name, `${a.name} · ${yr(a)}`)).join("");
-  const head = (title, n, extra) => `<div class="hx-head"><span class="hx-k">${title}</span>${n != null ? `<span class="n">${n}</span>` : ""}${extra || ""}</div>`;
-  const legend = `<span class="hx-legend">${PUB.filter(([k]) => P.journal_reviewer.some(j => j.name.startsWith(k))).map(([k, c]) => `<span><i style="--c:${c}"></i>${k}</span>`).join("")}</span>`;
+  const leadership = `<div class="pa-grid two">${(P.leadership || []).map(l => { const [r, w] = split2(l.name); return rich(C.lead, "🏅", r, w, "Leadership", l.year); }).join("")}</div>`;
+  const volunteering = `<div class="pa-grid two">${(P.volunteering || []).map(v => { const [r, w] = split2(v.name); return rich(C.vol, v.badge, r, w, "Volunteering", v.year); }).join("")}</div>`;
+  const certs = (P.certifications || []).map(c => {
+    const parts = c.name.split(" — "), title = [...parts].sort((x, y) => y.length - x.length)[0];
+    return rich(C.cert, c.badge, title.replace(/\s*\([^)]*\)/, ""), parts.filter(x => x !== title).join(" · "), `${c.icon || ""} Certification`, "");
+  }).join("");
+  const mems = (P.affiliations || []).map(a => rich(C.mem, a.badge, a.name, "", "Membership", a.year)).join("");
+  const credentials = `${certs ? `<div class="pa-sec">Certifications <em>${P.certifications.length}</em></div><div class="pa-grid">${certs}</div>` : ""}
+    ${mems ? `<div class="pa-sec">Memberships <em>${P.affiliations.length}</em></div><div class="pa-grid two">${mems}</div>` : ""}`;
 
+  const TABS = [["review", "Peer Review", review], ["leadership", "Leadership", leadership], ["volunteering", "Volunteering", volunteering], ["credentials", "Credentials", credentials]];
   document.getElementById("page-professional").innerHTML = `
   <div class="container">
-    <h2 class="section-title" style="margin-bottom:2rem;">Professional Activities</h2>
-    ${lead}
-    <div class="hx-sec">${head("Peer Reviewer · Journals", journals.length, legend)}<div class="hx-row">${jHtml}</div></div>
-    <div class="hx-sec">${head("Peer Reviewer · Conferences", P.conf_reviewer.length)}<div class="hx-row">${cHtml}</div></div>
-    ${vHtml ? `<div class="hx-sec">${head("Volunteering", P.volunteering.length)}<div class="hx-row">${vHtml}</div></div>` : ""}
-    <div class="hx-two">
-      ${certHtml ? `<div class="hx-sec">${head("Certifications", P.certifications.length)}<div class="hx-row">${certHtml}</div></div>` : ""}
-      ${memHtml ? `<div class="hx-sec">${head("Memberships", P.affiliations.length)}<div class="hx-row">${memHtml}</div></div>` : ""}
+    <h2 class="section-title" style="margin-bottom:1.8rem;">Professional Activities</h2>
+    <div class="pa-seg" role="tablist" aria-label="Professional activities"><span class="pa-ind" aria-hidden="true"></span>
+      ${TABS.map(([id, label], i) => `<button type="button" role="tab" id="pa-t-${id}" aria-controls="pa-p-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" class="${i === 0 ? "on" : ""}" data-tab="${id}">${label}</button>`).join("")}
     </div>
+    ${TABS.map(([id, , html], i) => `<section class="pa-panel" role="tabpanel" id="pa-p-${id}" aria-labelledby="pa-t-${id}" data-tab="${id}"${i ? " hidden" : ""}>${html}</section>`).join("")}
   </div>`;
+}
+
+function setupProfessional() {
+  const page = document.getElementById("page-professional"), seg = page && page.querySelector(".pa-seg");
+  if (!seg) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ind = seg.querySelector(".pa-ind"), tabs = [...seg.querySelectorAll("[role=tab]")], panels = [...page.querySelectorAll(".pa-panel")];
+  // The highlight pill slides to the chosen tab
+  const place = instant => {
+    const t = tabs.find(x => x.classList.contains("on"));
+    if (!t || !t.offsetWidth) return;
+    if (instant) ind.style.transition = "none";
+    ind.style.width = t.offsetWidth + "px";
+    ind.style.transform = `translateX(${t.offsetLeft}px)`;
+    if (instant) { void ind.offsetWidth; ind.style.transition = ""; }
+  };
+  // Cards glide in one after another
+  const animate = els => {
+    let n = 0;
+    els.forEach(el => {
+      el.classList.add("in");
+      if (calm) return;
+      el.classList.remove("flash"); void el.offsetWidth;
+      el.style.setProperty("--fi", Math.min(n++, 12) * 40 + "ms");
+      el.classList.add("flash");
+    });
+  };
+  const visibleCards = scope => [...scope.querySelectorAll(".pa-card")].filter(c => !c.closest("[hidden]"));
+  const show = id => {
+    tabs.forEach(t => { const on = t.dataset.tab === id; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+    panels.forEach(p => { p.hidden = p.dataset.tab !== id; });
+    place();
+    const t = tabs.find(x => x.dataset.tab === id);
+    if (t) t.scrollIntoView({ block:"nearest", inline:"nearest", behavior:calm ? "auto" : "smooth" });
+    animate(visibleCards(panels.find(p => p.dataset.tab === id)));
+  };
+  tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.tab)));
+  seg.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = tabs.findIndex(t => t.classList.contains("on")), n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); show(n.dataset.tab);
+  });
+  new ResizeObserver(() => place(true)).observe(seg);
+  place(true);
+
+  // Publisher filter on the Peer Review tab
+  const review = panels.find(p => p.dataset.tab === "review"), chips = [...review.querySelectorAll(".pa-chip")];
+  chips.forEach(ch => ch.addEventListener("click", () => {
+    const f = ch.dataset.f;
+    chips.forEach(c => {
+      const on = c === ch; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on);
+      const dot = c.querySelector("i"); if (on && dot) dot.remove(); if (!on && !dot) c.insertAdjacentHTML("afterbegin", "<i></i>");
+    });
+    review.querySelectorAll(".j-part .pa-card").forEach(c => { c.hidden = !(f === "all" || c.dataset.pub === f); });
+    review.querySelectorAll(".j-part").forEach(s => { s.hidden = f === "conf"; });
+    review.querySelectorAll(".c-part").forEach(s => { s.hidden = !(f === "all" || f === "conf"); });
+    const jn = review.querySelectorAll(".j-part .pa-card:not([hidden])").length, em = review.querySelector(".j-part .pa-sec em");
+    if (em) em.textContent = jn;
+    animate(visibleCards(review));
+  }));
 }
 
 /* -- TALKS PAGE: world map with pins, lines from home, and the list of talks -- */
@@ -2750,6 +2861,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setupSidePanel();
     setupTalks();
     setupCV();
+    setupProfessional();
     setupReveal();
     setupMotion();
     setupNetworkBg();
